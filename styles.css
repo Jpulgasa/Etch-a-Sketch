@@ -1,3 +1,23 @@
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding:20px 50px ;
+}
+
+.modesBtn {
+    border-radius: 10px;
+    font-family: sans-serif;
+    font-size: large;
+    background-color: rgb(192, 236, 255);
+    border-color: #ffffff;
+}
+
+.modesBtn:hover {
+    background-color: rgb(81, 203, 255); 
+    cursor: pointer;
+}
+
 .container {
     display: flex;
     flex-wrap: wrap;

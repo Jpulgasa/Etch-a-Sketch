@@ -4,7 +4,8 @@ let currentTool = "draw";
 
 const eraseBtn = document.querySelector("#eraseBtn");
 const drawBtn = document.querySelector("#drawBtn");
-const rainbowBtn = document.querySelector("#rainbowBtn")
+const rainbowBtn = document.querySelector("#rainbowBtn");
+const changeGridBtn = document.querySelector("#changeGridBtn");
 
 function makeGrid() {
     for (let i = 0; i < 16; i++) {
@@ -50,3 +51,25 @@ eraseBtn.addEventListener("click", () => {
 rainbowBtn.addEventListener("click", () => {
     currentTool = "rainbow";
 })
+
+function changeGrid() {
+    let result = parseInt(prompt("Choose the size of the new grid: (Max 100)"));
+    if (result <= 100) {
+        container.innerHTML = "";
+        for (let i = 0; i < result; i++) {
+            for (let j = 0; j < result; j++) {
+                const cell = document.createElement("div");
+                cell.classList.add("cell");
+
+                let cellSize = 960 / result;
+                cell.style.width = `${cellSize}px`;
+                cell.style.height = `${cellSize}px`;
+
+                container.appendChild(cell);  
+            }
+        }
+    } else {
+        alert("You must write a number.")
+    }
+}
+changeGridBtn.addEventListener("click", changeGrid);
