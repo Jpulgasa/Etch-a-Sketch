@@ -1,12 +1,52 @@
 const container = document.querySelector(".container");
+let isDrawing = false;
+let currentTool = "draw";
+
+const eraseBtn = document.querySelector("#eraseBtn");
+const drawBtn = document.querySelector("#drawBtn");
+const rainbowBtn = document.querySelector("#rainbowBtn")
 
 function makeGrid() {
     for (let i = 0; i < 16; i++) {
         for (let j = 0; j < 16; j++) {
             const cell = document.createElement("div");
             cell.classList.add("cell");
-            container.appendChild(cell);
+            container.appendChild(cell);       
         }
     }
 }
 makeGrid();
+
+//Logic to draw
+container.addEventListener("mousedown", (event) => {
+    isDrawing = true;
+})
+window.addEventListener("mouseup", (event) =>{
+    isDrawing = false;
+})
+container.addEventListener("mouseover", (event) => {
+    if (isDrawing && event.target.classList.contains("cell")) {
+        if (currentTool === "draw"){
+            event.target.style.backgroundColor = "black";
+        } else if (currentTool === "erase") {
+            event.target.style.backgroundColor = "white";
+        } else if (currentTool === "rainbow") {
+            let r = Math.floor(Math.random() * 256);
+            let g = Math.floor(Math.random() * 256);
+            let b = Math.floor(Math.random() * 256);
+            let randomColor = `rgb(${r}, ${g}, ${b})`;
+            event.target.style.backgroundColor = randomColor;
+        }
+    }
+})
+
+//Drawing buttons
+drawBtn.addEventListener("click", () => {
+    currentTool = "draw";
+})
+eraseBtn.addEventListener("click", () => {
+    currentTool = "erase";
+})
+rainbowBtn.addEventListener("click", () => {
+    currentTool = "rainbow";
+})
