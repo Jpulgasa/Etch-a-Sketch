@@ -6,6 +6,7 @@ const eraseBtn = document.querySelector("#eraseBtn");
 const drawBtn = document.querySelector("#drawBtn");
 const rainbowBtn = document.querySelector("#rainbowBtn");
 const changeGridBtn = document.querySelector("#changeGridBtn");
+const hideGridBtn = document.querySelector("#hideGridBtn");
 
 //Color picker button
 const colorBtn = document.getElementById("colorBtn");
@@ -43,7 +44,6 @@ container.addEventListener("mouseover", (event) => {
             let randomColor = `rgb(${r}, ${g}, ${b})`;
             event.target.style.backgroundColor = randomColor;
         } else if (currentTool === "colorPicked") {
-            //const newColor = e.target.value;
             event.target.style.backgroundColor = colorInput.value;
         }
     }
@@ -58,6 +58,14 @@ eraseBtn.addEventListener("click", () => {
 })
 rainbowBtn.addEventListener("click", () => {
     currentTool = "rainbow";
+})
+hideGridBtn.addEventListener("click", () => {
+    container.classList.toggle("nogrid");
+    if (container.classList.contains("nogrid")) {
+        hideGridBtn.textContent = "✅ Show grid";
+    } else {
+        hideGridBtn.textContent = "🚫 Hide grid";
+    }
 })
 //Color Picker
 colorBtn.addEventListener("click", () => {
