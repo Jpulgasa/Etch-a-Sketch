@@ -82,7 +82,7 @@ function changeGrid() {
                 const cell = document.createElement("div");
                 cell.classList.add("cell");
 
-                let cellSize = 960 / result;
+                let cellSize = 500 / result;
                 cell.style.width = `${cellSize}px`;
                 cell.style.height = `${cellSize}px`;
 
