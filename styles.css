@@ -18,6 +18,11 @@
     cursor: pointer;
 }
 
+#colorInput {
+    visibility: hidden;
+    position: absolute;
+}
+
 .container {
     display: flex;
     flex-wrap: wrap;

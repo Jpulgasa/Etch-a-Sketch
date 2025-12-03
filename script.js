@@ -7,6 +7,11 @@ const drawBtn = document.querySelector("#drawBtn");
 const rainbowBtn = document.querySelector("#rainbowBtn");
 const changeGridBtn = document.querySelector("#changeGridBtn");
 
+//Color picker button
+const colorBtn = document.getElementById("colorBtn");
+const colorInput = document.getElementById("colorInput");
+const colorIcon = document.getElementById("colorIcon");
+
 function makeGrid() {
     for (let i = 0; i < 16; i++) {
         for (let j = 0; j < 16; j++) {
@@ -37,6 +42,9 @@ container.addEventListener("mouseover", (event) => {
             let b = Math.floor(Math.random() * 256);
             let randomColor = `rgb(${r}, ${g}, ${b})`;
             event.target.style.backgroundColor = randomColor;
+        } else if (currentTool === "colorPicked") {
+            //const newColor = e.target.value;
+            event.target.style.backgroundColor = colorInput.value;
         }
     }
 })
@@ -50,6 +58,11 @@ eraseBtn.addEventListener("click", () => {
 })
 rainbowBtn.addEventListener("click", () => {
     currentTool = "rainbow";
+})
+//Color Picker
+colorBtn.addEventListener("click", () => {
+    colorInput.click();
+    currentTool = "colorPicked";
 })
 
 function changeGrid() {
